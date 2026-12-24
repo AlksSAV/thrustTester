@@ -3,11 +3,7 @@
 #include "Log.h"
 #include <time.h>
 
-#ifdef __APPLE__
-#include <OpenGL/gl.h>
-#else
 #include <GL/gl.h>
-#endif
 
 std::string currentTime(bool showDate)
 {

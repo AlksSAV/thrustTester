@@ -4,11 +4,7 @@
 #include <QMainWindow>
 #include <QTimer>
 #include <vector>
-#ifdef WIN32
-    #include "libserialport/libserialport.h"
-#else
-    #include <libserialport.h>
-#endif
+#include "libserialport/libserialport.h"
 #include "messages.h"
 #include "TestTask.h"
 #include "CalibrationDialog.h"

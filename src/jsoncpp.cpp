@@ -5941,9 +5941,9 @@ StyledWriter::normalizeEOL( const std::string &text )
    while ( current != end )
    {
       char c = *current++;
-      if ( c == '\r' ) // mac or dos EOL
+      if ( c == '\r' ) // normalize CR and CRLF line endings
       {
-         if ( *current == '\n' ) // convert dos EOL
+         if ( *current == '\n' )
             ++current;
          normalized += '\n';
       }
@@ -6225,9 +6225,9 @@ StyledStreamWriter::normalizeEOL( const std::string &text )
    while ( current != end )
    {
       char c = *current++;
-      if ( c == '\r' ) // mac or dos EOL
+      if ( c == '\r' ) // normalize CR and CRLF line endings
       {
-         if ( *current == '\n' ) // convert dos EOL
+         if ( *current == '\n' )
             ++current;
          normalized += '\n';
       }

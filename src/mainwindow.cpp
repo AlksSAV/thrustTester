@@ -4,11 +4,7 @@
 #include <QDateTime>
 #include <QMutexLocker>
 #include <QThread>
-#ifdef WIN32
-    #include "libserialport/libserialport.h"
-#else
-    #include <libserialport.h>
-#endif
+#include "libserialport/libserialport.h"
 #include <stdio.h>
 #include "mainwindow.h"
 #include "ui_mainwindow.h"

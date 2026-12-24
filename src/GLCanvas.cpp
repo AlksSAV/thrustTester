@@ -1,19 +1,9 @@
 
-#ifdef __APPLE__
-#include <OpenGL/gl.h>
-#else
 #include <GL/gl.h>
-#endif
 
 #include <QResizeEvent>
 #include "GLCanvas.h"
 #include "Log.h"
-
-// Platform-specific headers
-#ifdef Q_WS_X11
-    #include <Qt/qx11info_x11.h>
-    #include <X11/Xlib.h>
-#endif
 
 QGLWidget* g_shareWidget = NULL;
 
@@ -65,12 +55,6 @@ void GLCanvas::showEvent(QShowEvent*)
 {
     if (!m_initialized)
     {
-        // Under X11, we need to flush the commands sent to the server to ensure that
-        // SFML will get an updated view of the windows
-        #ifdef Q_WS_X11
-            XFlush(QX11Info::display());
-        #endif
-
         // Create the SFML window with the widget handle
         //Create(winId());
 
