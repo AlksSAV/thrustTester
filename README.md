@@ -4,8 +4,6 @@ This project allows an Arduino to interface with a desktop computer to control t
 
 Control of the motor can be scripted to produce repeatable tests by giving specific input values to the motor controller. Using feedback from the sensors, the motor can be made to adjust its speed to meet a desired sensor reading (eg. thrust, rpm). The software to make this happen consists of an Arduino 'sketch' and a Qt based C++ application, which communicate with each other over a USB/serial (UART) connection. 
 
-![](http://www.iforce2d.net/tts/pics/teststand.jpg)
-
 ## Requirements
 
 You will need a 5v/16MHz Arduino (I tested with Arduino Unos), a Windows computer, and of course a motor+ESC+propeller as the subject of the test. At least one sensor is needed to do any meaningful testing, typically this would be a load cell (with amp) to measure the thrust. To measure voltage I used an analog-to-digital converter module, for current a hall sensor and the same ADC module, and to measure rpm I used a cheap laser emitter/receiver module pair. You can add a 5v continuous buzzer to provide sound queues.
@@ -21,9 +19,7 @@ The main graph view of the desktop app uses OpenGL, so your computer should have
 #### Arduino
 I tried this with Arduino Unos. The Windows driver for the CH340/CH341 USB-to-serial chip did not play nicely with the libserialport library used by the desktop app. So **if you're using Windows, make sure your Arduino has an atmega16u2 instead of a CH340 or CH341 USB-to-serial adapter**.
 
-There are a lot of connections to make, so it really helps if you can find one of those Unos that have double rows of pins (one male, one female) on each side, plus a few extra GND pins and breakouts for 3.3v, I2C and UART (Banggood: https://goo.gl/Y7G7td).
-
-![](http://www.iforce2d.net/tts/pics/arduinos.jpg)
+There are a lot of connections to make, so it really helps if you can find one of those Unos that have double rows of pins (one male, one female) on each side, plus a few extra GND pins and breakouts for 3.3v, I2C and UART.
 
 ---
 #### Motor speed controller
@@ -33,12 +29,9 @@ ESC <----> Arduino
 - GND     <----> GND
 - Signal     <----> Pin 5
 
-![](http://www.iforce2d.net/tts/pics/esc.jpg)
-
 ---
 #### Load cell amplifier
-Example load cell (Banggood): https://goo.gl/roJTGl  
-The load cell amplifier is a HX711, these are cheap and easy to find (Banggood: https://goo.gl/fIdfvA). I think you can use either 5v or 3.3v for the VCC, I used 3.3v simply because the 5v pins of the Arduino were in use.  
+The load cell amplifier is a HX711, these are cheap and easy to find. I think you can use either 5v or 3.3v for the VCC, I used 3.3v simply because the 5v pins of the Arduino were in use.
 
 The connections between the load cell and the amp will depend on the type of load cell you get.
 General info: https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide  
@@ -49,21 +42,16 @@ HX711 <----> Arduino
 - DT     <---->      Pin 3
 - SCK    <---->      Pin 4
 
-![](http://www.iforce2d.net/tts/pics/hx711.jpg)
-
 The HX711 can run at either 10Hz or 80Hz update rate. Obviously we want the faster rate, but most HX711 module boards come configured as 10Hz. To change it to 80Hz you will need to disconnect the RATE pin 15 from the pad it is soldered to, and connect it to VCC (easiest way is to use pin 16 which is right next to it).  
-
-![](http://www.iforce2d.net/tts/pics/hx711rate.jpg)
 
 Do not be a lazy ass and simply connect it to the neighbor without disconnecting it from the pad first - that will cause VCC and GND to be shorted together!
 
 ---
 #### Analog-to-digital converter
-The ADC is a ADS1115 which provides two 16-bit relative converters and communicates with the Arduino via I2C (Banggood: https://goo.gl/OO30Ym).  
+The ADC is a ADS1115 which provides two 16-bit relative converters and communicates with the Arduino via I2C.
 You can use one converter to measure voltage (with an appropriate voltage divider) and the other to measure the output of the Hall sensor (current reading).  
 The voltage divider will depend on the maximum voltage of the battery you intend to test with, and **MUST** ensure that the maximum voltage is under 5v. I used a 10:1 divider (10k and 1k resistors) which means in theory I can test a battery of up to 50v. In practice you might want to avoid pushing that limit. In any case I do not intend to use higher than a 4 cell lipo (16.8v at full charge) so this should be fine.  
 
-![](http://www.iforce2d.net/tts/pics/adcdiag.jpg)
   
 Note that you can also use the analog pins of the arduino directly to measure voltage, but the resolution is only 10 bit (0-1023) which is not so good. For example a 3S lipo going from full charge (12.6v) to low charge (say 10.6v) is 2v change, so a 10:1 voltage divider sees 0.2v change, or 0.2/5 of the 0-1023 range which is only about 40 discrete steps, ie. a resolution of about 0.05v per step. Acceptable I suppose, but the situation is worse for the current sensor which deals in smaller ranges. If you only want to measure voltage, using a simple analogRead would probably be fine, but if you want to measure current and you have a ADS1115 you might as well also use it to measure the voltage, so the 16-bit ADC will give a voltage resolution of around 0.0008v.
 
@@ -79,12 +67,9 @@ ADS1115 <----> Arduino
 - A2     <---->        GND
 - A3     <---->        OUT pin of ACS712
 
-![](http://www.iforce2d.net/tts/pics/adc1.jpg)
-![](http://www.iforce2d.net/tts/pics/adc2.jpg)
-
 ---
 #### Hall (current) sensor
-The Hall sensor is a ACS712 (Banggood: https://goo.gl/hqIrqE)  
+The Hall sensor is a ACS712.
 This particular sensor is rated to 30A maximum, some miniquad motors are now topping out at around this level so you might want to try a higher-spec one depending on what kind of loads you're testing. The OUT pin of this sensor will give an analog voltage (0-5v) corresponding to the current flowing through the sense terminals. This analog voltage is given to the ADC to get a digital value. You could use regular analogRead of the Arduino instead, but most likely the voltage range will be too small to get good readings.
   
 General info: http://embedded-lab.com/blog/a-brief-overview-of-allegro-acs712-current-sensor-part-1  
@@ -95,8 +80,6 @@ ACS712 <----> Arduino
 - OUT     <---->      A3 of ADS1115 
 - Sense terminals should bridge a break in the main power line
 
-![](http://www.iforce2d.net/tts/pics/acs712.jpg)
-
 ---
 #### Laser TX
 This will simply stay on all the time the Arduino is powered, there is no need to control it in any way. I have left the laser on for most of the day on many occasions and it does not seem to get hot or anything. Better to arrange this pointing downward rather than upward so that you don't inadvertently look into it when leaning over the thrust tester.  
@@ -105,8 +88,6 @@ TX <----> Arduino
 - GND <---->         GND
 - VCC (S)   <---->   5v
 
-![](http://www.iforce2d.net/tts/pics/lasertx.jpg)
-
 ---
 #### Laser RX
 RX <----> Arduino
@@ -114,18 +95,12 @@ RX <----> Arduino
 - VCC    <---->      5v
 - OUT    <---->      Pin 2
 
-![](http://www.iforce2d.net/tts/pics/laserrx.jpg)
-
 --- 
 #### Buzzer
 Make sure you get a buzzer that is a 'continuous' one, that is, powering it with 5v is all that is necessary to make it sound (some buzzers require the input voltage to be pulsed on and off to make a sound).  
-Example (Banggood) https://goo.gl/Y11zJG  
-
 Buzzer <----> Arduino
 - GND    <---->      GND
 - VCC (+)    <---->      Pin 7
-
-![](http://www.iforce2d.net/tts/pics/buzzer.jpg)
 
 --- 
 
@@ -176,13 +151,6 @@ Examples:
 Any lines not recognized as one of these formats will be ignored. Lines that are recognized will be listed on the right hand side of the dialog.
 
 **Warning**: Do not use values for the constant thrust or constant rpm tests that you have not already seen to be viable, either manually by using the slider, or by running a constant throttle test. For example if your motor setup gives you 350g thrust and 9500rpm at full throttle, you cannot expect the automatically adjusting tests to achieve anything higher than that. Ideally you should set your target values for thrust or rpm to be considerably less than this, because the battery will sag as the test progresses.
-
-## Online test results
-
-The desktop app interfaces with iforce2d.net to fetch lists of parts. Work on this will probably not be continued, fwiw you can find it here:
-http://www.iforce2d.net/tts/parts.html  
-http://www.iforce2d.net/tts/reports.html  
-For more details about this, please see this YouTube video: https://youtu.be/PfVJmci9IQQ
 
 ## Binaries
 
