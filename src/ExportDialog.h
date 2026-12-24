@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <QDialog>
-#include <QNetworkReply>
 #include "TestTask.h"
 
 namespace Ui {
@@ -23,19 +22,10 @@ public:
 private slots:
     void on_saveFileButton_clicked();
 
-    void on_uploadButton_clicked();
-
 private:
     Ui::ExportDialog *ui;
 
     std::vector<TestTask*> m_tasks;
-
-    bool m_requestInProgress;
-
-public slots:
-    void serviceRequestFinished(QNetworkReply *reply);
-    void accept();
-    void reject();
 };
 
 #endif // EXPORTDIALOG_H
