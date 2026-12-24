@@ -8,7 +8,7 @@ Control of the motor can be scripted to produce repeatable tests by giving speci
 
 ## Requirements
 
-You will need a 5v/16MHz Arduino (I tested with Arduino Unos), a Linux or Windows computer, and of course a motor+ESC+propeller as the subject of the test. At least one sensor is needed to do any meaningful testing, typically this would be a load cell (with amp) to measure the thrust. To measure voltage I used an analog-to-digital converter module, for current a hall sensor and the same ADC module, and to measure rpm I used a cheap laser emitter/receiver module pair. You can add a 5v continuous buzzer to provide sound queues.
+You will need a 5v/16MHz Arduino (I tested with Arduino Unos), a Windows computer, and of course a motor+ESC+propeller as the subject of the test. At least one sensor is needed to do any meaningful testing, typically this would be a load cell (with amp) to measure the thrust. To measure voltage I used an analog-to-digital converter module, for current a hall sensor and the same ADC module, and to measure rpm I used a cheap laser emitter/receiver module pair. You can add a 5v continuous buzzer to provide sound queues.
 
 If you are willing to modify the parts of the Arduino sketch that read the sensors, you could instead use other kinds of sensors fairly easily (but increasing the total number of sensors above four will involve considerable work on both the Arduino sketch and the desktop program).
 
@@ -19,9 +19,9 @@ The main graph view of the desktop app uses OpenGL, so your computer should have
 ## Components and connections
 
 #### Arduino
-I tried this with Arduino Unos. On Linux I had no problems with a 'clone' Arduino using a CH341 USB-to-serial chip, but the same Arduino had big problems on Windows. It seems that the Windows driver for the CH340/CH341 does not play nicely with the libserialport library used by the desktop app. So **if you're using Windows, make sure your Arduino has an atmega16u2 instead of a CH340 or CH341 USB-to-serial adapter**.  
+I tried this with Arduino Unos. The Windows driver for the CH340/CH341 USB-to-serial chip did not play nicely with the libserialport library used by the desktop app. So **if you're using Windows, make sure your Arduino has an atmega16u2 instead of a CH340 or CH341 USB-to-serial adapter**.
 
-There are a lot of connections to make, so it really helps if you can find one of those Unos that have double rows of pins (one male, one female) on each side. The clone Arduino I use on Linux is great because it has the double rows of pins and also a few extra GND pins here and there, plus extra breakouts for 3.3v, I2C and UART (Banggood: https://goo.gl/Y7G7td).
+There are a lot of connections to make, so it really helps if you can find one of those Unos that have double rows of pins (one male, one female) on each side, plus a few extra GND pins and breakouts for 3.3v, I2C and UART (Banggood: https://goo.gl/Y7G7td).
 
 ![](http://www.iforce2d.net/tts/pics/arduinos.jpg)
 
@@ -179,27 +179,17 @@ Any lines not recognized as one of these formats will be ignored. Lines that are
 
 ## Online test results
 
-The desktop app interfaces with iforce2d.net to fetch lists of parts, and to upload your test results for others to see. Work on this will probably not be continued, fwiw you can find it here:  
+The desktop app interfaces with iforce2d.net to fetch lists of parts. Work on this will probably not be continued, fwiw you can find it here:
 http://www.iforce2d.net/tts/parts.html  
 http://www.iforce2d.net/tts/reports.html  
 For more details about this, please see this YouTube video: https://youtu.be/PfVJmci9IQQ
 
 ## Binaries
 
-You can find builds of the desktop app for Linux and Windows in the ['bin' folder](bin). Don't ask me for a Mac build.
+You can find builds of the desktop app for Windows in the ['bin' folder](bin).
 
 ## Building the desktop app
 
-On Linux you will need to first build and install the libserialport library. This is part of the sigrok project, you can find the source and instructions here: https://sigrok.org/wiki/Libserialport  
-The desktop app has been checked with Qt 4.8 on Linux and Qt 5.7 on Windows. The .pro file should open and build with QtCreator without issue (mingw32 on Windows).  
-Actually 'should' is a little too confident... let's say it 'might' build without issue.  
-
-On OSX you need to install qt4 and libserialport using brew. see http://brew.sh/
-
-$ brew install qt4
-$ brew install --HEAD rene-dev/sigrok/libserialport
-$ qmake tts.pro
-$ make
-$ open tts.app
+The desktop app was last checked with Qt 5.7 on Windows. The .pro file is intended to be opened and built with Qt Creator using MinGW. A compatible build of libserialport is included in `src/libserialport`.
 
 
